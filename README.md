@@ -9,7 +9,7 @@ It provides the dataset records, manual annotations, Lean 4 formalizations, LLM-
 - **Dataset:** The annotated Arabic fiqh reasoning records.
 - **Lean Formalizations:** Manually prepared and LLM-generated Lean 4 implementations.
 - **Experiments:** Outputs from the zero-shot and few-shot experiments.
-- **Prompts:** The prompts used for dataset annotation and Lean 4 formalization.
+- **Prompts:** The prompts used for the experiments
 
 These materials are provided for reviewers' reference and to support inspection of the research artifacts.
 
