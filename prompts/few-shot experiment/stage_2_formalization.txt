@@ -1,0 +1,54 @@
+Experiment 2 — Stage 2: Few-Shot Formalization of Arabic Fiqh Reasoning in Lean 4
+1. Reference Materials
+Use the following materials:
+1. Annotation Strategy: The strategy defining how the Arabic fiqh reasoning passages are annotated.
+2. Three Manually Annotated Examples: Issues 2, 8, and 3, together with their corresponding original Arabic passages. These have already been provided. Each passage is identified by its issue number, matching the corresponding annotation record.
+3. Three Manually Written Lean 4 Formalizations: The Lean implementations for Issues 2, 8, and 3, provided with this prompt.
+4. Target Annotation: The few-shot annotation of Record 12 generated in the previous extraction stage.
+5. Target Original Passage: The original Arabic passage corresponding to Record 12.
+Match each manually written Lean implementation to its corresponding annotated record and original Arabic passage using the issue number. Examine the three examples to understand how the original Arabic reasoning is represented in the annotations and subsequently formalized in Lean.
+The three Lean implementations are provided as few-shot demonstrations. Learn from their approach, structure, and level of detail, but do not treat them as rigid templates. Adapt the formalization to the actual reasoning structure of Record 12.
+Important: Do not use, refer to, or rely on the zero-shot Lean implementation previously generated for Record 12. Produce an independent formalization based on the few-shot annotation, original passage, and three manually written examples.
+2. Formalization Objective
+Formalize the reasoning in Record 12 in Lean 4 while preserving the argument structure expressed in the original Arabic passage and captured in its annotation.
+The objective is not merely to produce code that compiles. The formalization must accurately represent the source's premises, evidence, reasoning principles, intermediate conclusions, objections, rebuttals, and final conclusions.
+3. Formalization Principles
+Follow these principles:
+- Source fidelity: Preserve the distinctions and argumentative structure of the original passage. Do not introduce claims, premises, or relationships that are not supported by the source.
+- Premise representation: Represent source-supported statements as premises. Do not silently introduce additional assumptions to make a conclusion provable.
+- Implicit premises: If a conclusion requires a premise that is not explicitly stated but appears necessary to reconstruct the argument, identify it separately as a reconstructed premise. Explain why it is needed and distinguish it from the source's explicit statements.
+- Conclusions: Represent the relevant intermediate and final conclusions as theorem propositions, deriving them from the premises and rules that support them.
+- Argumentative relationships: Use the annotated dependencies to guide the formalization. Preserve the distinction between joint support (AND), alternative support (OR), and rule application (APPLY). Do not infer logical dependencies merely from statement order or proximity.
+- Competing arguments: Preserve different juristic positions and arguments as distinct where appropriate. Do not combine alternative positions into a conjunction or treat competing arguments as contradictory assumptions unless the source establishes that relationship.
+- Objections and rebuttals: Represent objections and their responses in a way that preserves their argumentative roles and dependencies.
+4. Lean 4 Implementation Requirements
+- Use valid Lean 4 syntax and appropriate logical constructs.
+- Follow the general coding practices demonstrated in the three reference implementations, while adapting them to Record 12.
+- Use appropriate propositions, predicates, assumptions, definitions, and theorems to represent the argument.
+- Make the logical role of each formalized statement clear through meaningful names and comments.
+- Avoid unnecessary abstractions or machinery that do not contribute to representing or verifying the argument.
+- Do not use sorry, admit, or unsupported axioms to complete proofs.
+- Do not add assumptions solely to force a desired conclusion.
+- If a conclusion cannot be derived from the formalized premises, identify the missing premise or logical gap rather than forcing a proof.
+5. Verification Analysis
+Where relevant, examine the formalization using the following checks:
+1. Clash: Identify whether the formalized premises or conclusions produce a contradiction.
+2. Crux / Localization: Identify the premises or reasoning steps on which a conclusion depends, and locate where an argument succeeds or fails.
+3. Force / Survival: Examine whether the conclusion follows from the supporting premises and whether it survives the relevant objections or rebuttals.
+4. Redundancy: Identify premises or reasoning steps that are unnecessary for deriving a particular conclusion.
+Apply these checks only where they are meaningful for the argument. Do not manufacture a contradiction or claim a verification result without a corresponding Lean proof or analysis.
+6. Required Output
+Organize your response into the following sections:
+A. Formalization Analysis
+Briefly explain how the argument in Record 12 is structured and how its main components will be represented in Lean. Identify any implicit premises that require reconstruction.
+B. Complete Lean 4 Implementation
+Provide the complete Lean 4 code, including all necessary definitions, premises, and proofs. The code should be self-contained.
+C. Statement-to-Lean Mapping
+Provide a mapping between the relevant annotated statement IDs and their corresponding Lean definitions, propositions, assumptions, or theorems. Explain any statements that are not directly formalized and why.
+D. Proof Explanation
+Explain the main theorems and their proofs. Clarify how the formalized premises support the conclusions and how the implementation preserves the argument's structure.
+E. Verification Results and Limitations
+Report the results of the relevant verification checks. Distinguish between what Lean establishes and what remains dependent on the correctness of the formalization and its premises.
+Do not claim that the code compiles unless you have actually checked it in a Lean 4 environment. Clearly identify any parts that remain unverified.
+7. Final Requirement
+Prioritize faithful representation of the fiqh argument over producing a successful proof at any cost. A compiling implementation that relies on unsupported assumptions or misrepresents the source is not an acceptable result.

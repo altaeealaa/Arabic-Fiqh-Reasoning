@@ -1,0 +1,111 @@
+# Experiment 1 — Stage 2: Zero-Shot Formalization of Arabic Fiqh Reasoning in Lean 4
+## 1. Task
+Proceed with Stage 2: **Formalization**.
+Use the Record 12 annotation you generated in the previous stage, together with the original Arabic source passage and the project's Annotation Strategy already provided in this conversation.
+Do not request or reproduce the annotation. Use it directly as the basis for your formalization
+## 2. Central Formalization Principle: Premises Must Be Proved Through, Not Assumed Away
+The objective is to represent the author's reasoning process, not merely to encode its conclusions as assumptions.
+- Identify the premises the author actually relies on, including textual evidence, established principles, factual claims, and supporting statements.
+- Represent source-supported premises as Lean assumptions or hypotheses.
+- Represent intermediate and final conclusions as propositions to be derived, not assumptions simply introduced to make the proof succeed.
+- Identify implicit premises necessary to connect the author's stated premises to the next inferential step.
+- Make necessary reconstructed premises explicit, clearly distinguishing them from statements directly supported by the source.
+- Represent the author's reasoning through logical relationships, intermediate lemmas, and theorem proofs.
+For every reconstructed hidden premise, provide:
+- Its formal representation in Lean.
+- An explanation of why it is necessary.
+- The relevant annotation statement IDs or source passage supporting the inference it bridges.
+- An explicit indication that it is reconstructed rather than directly stated by the author.
+Do not silently introduce assumptions to make a proof compile.
+If a conclusion cannot be derived without an additional premise, identify the missing inferential step and explain what additional assumption would be required.
+## 3. Formalization Methodology
+### 3.1 Representing Statements
+Translate the relevant annotated statements into appropriate Lean propositions, predicates, or other logical representations.
+Preserve the distinctions between:
+- Source premises and evidence.
+- General reasoning principles invoked by the author.
+- Intermediate conclusions.
+- Final conclusions or rulings.
+- Objections and rebuttals.
+- Competing or alternative arguments.
+Do not assume that every annotated statement should become an independent Lean hypothesis. Its role in the author's argument determines how it should be represented.
+### 3.2 Representing Dependencies and Inference
+Use the annotated argumentative relationships to guide the formalization.
+In particular:
+- Preserve the distinction between jointly required premises and alternative supporting arguments.
+- Represent genuine alternative routes using disjunction where appropriate.
+- Represent jointly required premises using conjunction where appropriate.
+- Encode inferential relationships as implications or other suitable logical structures.
+- Use intermediate lemmas when the author's reasoning proceeds through multiple steps.
+- Preserve objections and rebuttals as distinct parts of the argument.
+Do not infer logical dependencies merely from the order in which statements appear or from the fact that multiple pieces of evidence are cited together.
+### 3.3 Hidden Premises and Explicit Reconstruction
+Some arguments depend on premises that the author leaves unstated because they are understood in context.
+These premises may be necessary for formal verification. However:
+- Do not confuse an implicit premise with an explicitly stated source claim.
+- Introduce a reconstructed premise only when it is necessary to represent the author's inferential step.
+- Explain the textual or logical motivation for each reconstruction.
+- Keep reconstructed premises visible and separate from source-supported assumptions.
+Making these hidden steps explicit is part of the research objective, not a reason to silently modify the original argument.
+### 3.4 Lean 4 Proofs
+Use Lean's logical constructs and proof mechanisms to derive conclusions from the formalized premises.
+- Use theorem declarations for the conclusions being examined.
+- Use intermediate lemmas to expose successive inferential steps where appropriate.
+- Use appropriate standard Lean 4 logical constructs.
+- Do not use sorry, admit, or unsupported axioms to conceal incomplete proofs.
+If a proof cannot be completed, report the failure and explain whether it results from a missing premise, an unclear relationship, an inadequate formal representation, or an incompatibility among the encoded assumptions.
+## 4. Source Fidelity and Formalization Limitations
+The original Arabic passage and its annotation are authoritative.
+Do not:
+- Change the author's position or the meaning of a statement.
+- Omit relevant premises, evidence, objections, or rebuttals.
+- Introduce unsupported jurisprudential assumptions.
+- Treat distinct juristic opinions as necessarily compatible.
+- Convert alternative arguments into jointly required premises.
+- Present a reconstructed premise as an explicit statement from the source.
+- Claim that Lean verification establishes the truth or jurisprudential validity of the ruling.
+If a fiqh concept cannot be represented adequately using the available logical formalization, explain the limitation instead of forcing an inaccurate encoding.
+## 5. Expected Output
+Provide the following:
+### A. Formalization Analysis
+Briefly identify:
+- The main argument and intended conclusion.
+- The source-supported premises.
+- The reasoning principles used.
+- The intermediate inferential steps.
+- Any necessary hidden premises.
+- Relevant objections and rebuttals.
+Refer to the original annotation IDs throughout.
+### B. Complete Lean 4 Code
+Provide a complete Lean 4 implementation.
+Organize the code into meaningful sections, such as:
+- Definitions and predicates.
+- Source-supported assumptions.
+- Reconstructed hidden premises.
+- Intermediate lemmas.
+- Main theorem and proof.
+- Additional theorems for relevant objections or competing arguments.
+The organization should reflect the actual structure of the argument rather than forcing an unnecessary template.
+### C. Statement-to-Lean Mapping
+Provide a mapping between the relevant annotation statement IDs and their Lean representations. Clearly distinguish assumptions, reconstructed premises, intermediate results, and proved conclusions.
+### D. Proof Explanation
+Explain the derivation step by step, identifying which premises and logical rules are used at each stage.
+Provide an inspectable explanation of the formal proof and its dependencies, not private internal reasoning.
+### E. Formalization Results and Limitations
+Report:
+- Whether the Lean code compiles, if you have actually checked it.
+- Which theorems are successfully proved.
+- Which conclusions could not be derived.
+- Any missing or reconstructed premises.
+- Any unsupported assumptions or formalization compromises.
+- Any parts of the original reasoning that could not be faithfully represented.
+Do not claim successful compilation without actually checking the code.
+## 6. Final Requirement
+The goal is not to produce Lean code that merely compiles.
+The goal is to produce a faithful formal representation of the author's argumentative structure in which:
+- Source-supported premises are explicitly identified.
+- Necessary hidden premises are exposed and justified.
+- Inferential steps are represented explicitly.
+- Intermediate and final conclusions are derived through Lean proofs.
+- The resulting proof can be inspected and evaluated against the original Arabic argument.
+A successful compilation is meaningful only if the formalization preserves the source argument and the intended conclusion is genuinely derived from its premises.

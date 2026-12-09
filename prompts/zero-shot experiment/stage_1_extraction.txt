@@ -1,0 +1,26 @@
+Stage 1: Issue Extraction and Structured Annotation
+Experimental Context
+This task is part of a three-stage experiment investigating LLMs' ability to extract, formalize, and verify reasoning in Arabic fiqh texts.
+The experiment consists of:
+1. Extraction and Annotation: Identify the target fiqh issue in the original source passage and produce a structured dataset record.
+2. Lean 4 Formalization: Translate the extracted annotation into a formal representation using Lean 4.
+3. Reasoning Verification: Examine the formalized arguments through logical verification.
+You are performing Stage 1 only. The subsequent stages will be conducted separately.
+Task
+Two files are attached:
+- The original Arabic source passage.
+- The final Annotation Strategy for the Arabic Fiqh Reasoning Dataset.
+Target issue: Record 12 — The minimum number of participants required for Friday prayer (ṣalāt al-jumʿah).
+First, identify and extract the complete target issue from the supplied source passage. The passage may contain multiple consecutive fiqh issues without explicit boundaries. Include all material relevant to the target issue and exclude unrelated neighboring issues.
+Then, annotate the extracted issue as a structured dataset record, strictly following the attached Annotation Strategy.
+Output Requirements
+Return one Excel file containing the complete annotation of the target issue.
+- Name the file using the issue number (e.g., Record_12.xlsx).
+- Use the exact fields and order specified in the Annotation Strategy: Id, Statement types, Order, Refers to, Statement, Explanation, Concept elements, Reference, Reasoning keywords, Reasoning principles, Depends on.
+- Preserve the original Arabic wording and the source order.
+- Include the entire target issue and all its relevant reasoning, not only its principal argument or conclusion.
+- Do not include unrelated neighboring issues.
+- If any uncertainty arises concerning issue boundaries, statement classification, attribution, or relationships, mention it in the relevant Explanation field rather than providing a separate report.
+Scope
+Use only the attached original source passage and Annotation Strategy. Do not consult external sources or introduce information from general jurisprudential knowledge.
+Do not generate Lean 4 code or perform formalization or reasoning verification in this stage.

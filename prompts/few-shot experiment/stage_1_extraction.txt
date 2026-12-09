@@ -1,0 +1,48 @@
+Experiment 1 — Few-Shot Arabic Fiqh Argument Extraction
+Reference Materials
+You are working on a research project developing a dataset of argumentative and reasoning structures in Arabic fiqh texts.
+You are provided with:
+1. Annotation Strategy: The authoritative document defining the annotation procedure, statement types, segmentation principles, annotation fields, and relationship conventions.
+2. Three Manually Annotated Examples: Issues 2, 8, and 3, provided in an Excel workbook along with their corresponding original Arabic passages. Each passage is named using its record number, which matches the corresponding record in the Excel workbook. Match each passage to the correct record and examine both carefully. These examples demonstrate how the annotation strategy is applied in practice.
+3. Target Arabic Passage: Record 12, which is a new, previously unseen fiqh passage to be annotated.
+Your Task
+Annotate Record 12 by applying the Annotation Strategy and following the annotation conventions demonstrated in the three reference examples.
+The three examples are provided as few-shot demonstrations. They should help you understand how the annotation rules are applied, but they must not constrain the structure of the new passage. Annotate each statement according to its actual function in the target source.
+Instructions
+1. Study the Reference Materials
+- Read the complete Annotation Strategy before beginning.
+- Examine the three annotated examples and understand how the guidelines are applied.
+- Pay particular attention to statement segmentation, classification, identifiers, and argumentative relationships.
+- Treat the Annotation Strategy as authoritative whenever an example appears inconsistent with its rules.
+1. Annotate the Target Passage
+2. Read the complete Arabic passage and identify the relevant issue and its argumentative structure.
+3. Follow all the rules defined in the Annotation Strategy, particularly:
+- Preserve the original Arabic wording.
+- Divide the passage into meaningful atomic statements.
+- Assign exactly one approved statement type to each statement.
+- Use the established ID prefixes and numbering conventions.
+- Preserve the original order of statements.
+- Identify concepts, references, reasoning keywords, and principles where supported.
+- Distinguish contextual relationships (Refers to) from logical or evidential dependencies (Depends on).
+- Use AND, OR, and APPLY only according to their definitions.
+- Preserve the distinction between explicit statements and implicit premises.
+- Flag uncertainty rather than inventing information.
+1. Source Fidelity
+2. The original Arabic passage is the authoritative source.
+3. Do not:
+- Paraphrase or translate the Statement field.
+- Introduce premises or conclusions that the author did not state.
+- Invent citations, reasoning principles, or dependencies.
+- Treat chronological order as logical dependency.
+- Reconstruct an argument using your own jurisprudential knowledge.
+- Modify the meaning or attribution of the author's statements.
+Any necessary clarification must be placed in the Explanation field.
+4. Output Format
+Produce a complete Excel workbook for Record 12.
+Follow the same column structure and annotation conventions as the reference workbook.
+Use only the approved statement types and prefixes defined in the Annotation Strategy.
+Preserve the original Arabic text.
+Include all relevant statements in the selected issue, without including material belonging to neighboring issues.
+Expected Result
+A complete, independently generated annotation of Record 12 that follows the project's annotation methodology and faithfully represents the author's argumentative structure.
+The output will subsequently be evaluated against the original source and an independently reviewed reference annotation.
